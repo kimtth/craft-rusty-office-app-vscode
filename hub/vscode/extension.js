@@ -22,6 +22,7 @@ const FONT_LIST = 'SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Fonts'
  * @returns {Promise<Map<string, string>>}
  */
 function installedFonts() {
+  if (process.platform !== 'win32') return Promise.resolve(new Map())
   const folder = path.join(process.env.WINDIR ?? 'C:\\Windows', 'Fonts')
   const read = (/** @type {string} */ root) =>
     new Promise((resolve) => execFile('reg.exe', ['query', `${root}\\${FONT_LIST}`], { windowsHide: true, maxBuffer: 1 << 24 }, (_, text) => resolve(text ?? '')))

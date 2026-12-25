@@ -4,7 +4,6 @@
   "description": "%description%",
   "version": "0.1.0",
   "publisher": "rusty-office",
-  "private": true,
   "preview": true,
   "license": "SEE LICENSE IN NOTICE.md",
   "repository": { "type": "git", "url": "https://github.com/kimtth/craft-rusty-office-app-vscode" },

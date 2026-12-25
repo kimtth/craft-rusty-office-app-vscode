@@ -4,7 +4,7 @@ Open and edit Office documents, PDFs, Hangul files, mind maps, diagrams, and whi
 
 Rusty Office is a wrapper around the ArtCraft document editors ([WordCraft](https://github.com/storytold/wordcraft), [GridCraft](https://github.com/storytold/gridcraft), [DeckCraft](https://github.com/storytold/deckcraft), and [PdfCraft](https://github.com/storytold/pdfcraft)), [rhwp](https://github.com/edwardkim/rhwp), and components from [IeumOffice](https://github.com/pblsketch/ieumoffice).
 
-> **Preview:** This extension is an early release. Back up important files before editing them.
+> **Preview:** This extension is an early release.
 
 ## Demo video
 
@@ -16,7 +16,7 @@ Rusty Office is a wrapper around the ArtCraft document editors ([WordCraft](http
 - **No external software required:** All editors are built in. You do not need Microsoft Office, Hancom Office, or LibreOffice installed.
 - **Fast and local:** Most editors are written in Rust and compiled to WebAssembly (a fast format that runs directly inside VS Code).
 - **Private and offline:** Your files stay on your computer. The extension needs no account and sends no document data to external servers.
-- **Native VS Code experience:** Matches your VS Code light or dark theme, uses your installed Windows fonts, and supports English, Korean, and Japanese menus. The Hangul editor's menus are in Korean only.
+- **Native VS Code experience:** Matches your VS Code light or dark theme, uses installed Windows fonts or bundled CJK fallback fonts on macOS and Linux, and supports English, Korean, and Japanese menus. The Hangul editor's menus are in Korean only.
 
 ## Supported formats
 
@@ -77,7 +77,7 @@ All screenshots use sample data.
 
 ## Requirements
 
-- 64-bit Windows (`win32-x64`)
+- 64-bit Windows, macOS, or Linux (`win32-x64`, `darwin-x64`, `darwin-arm64`, `linux-x64`, `linux-arm64`)
 - VS Code 1.95 or newer
 
 ## Known limitations

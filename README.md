@@ -5,7 +5,7 @@ Rusty Office is available as both a native Windows app and a VS Code extension. 
 
 Rusty Office is a wrapper around the ArtCraft document editors ([WordCraft](https://github.com/storytold/wordcraft), [GridCraft](https://github.com/storytold/gridcraft), [DeckCraft](https://github.com/storytold/deckcraft), and [PdfCraft](https://github.com/storytold/pdfcraft)), [rhwp](https://github.com/edwardkim/rhwp), and components from [rusty-teams](https://github.com/danieldaeschle/rusty-teams) and [IeumOffice](https://github.com/pblsketch/ieumoffice).
 
-> **Early version.** Build the Windows app or the VS Code extension from source. 
+> **Early version.** The VS Code extension is available for Windows, macOS, and Linux in the [Marketplace](https://marketplace.visualstudio.com/items?itemName=rusty-office.rusty-office). You can also build the Windows app from source.
 
 All videos use sample data and are sped up.
 
@@ -34,7 +34,7 @@ Both apps show the same web page. The page puts each file in the editor for its 
 
 <img src="docs/architecture.webp" width="800" alt="The Windows app and the VS Code extension show one web page. The page opens each file in an editor: Craft engines, hub/crates/editors, rhwp or draw.io. Only the Windows app starts rusty-office-teams, which talks to Teams.">
 
-Documents stay on your computer. Text uses the fonts installed in Windows, and Noto Sans CJK when one is missing.
+Documents stay on your computer. Windows uses installed fonts when available; macOS and Linux use the bundled CJK fallback font.
 
 ## What it does
 
@@ -121,11 +121,12 @@ New-Item -ItemType Junction vscode\web -Target "$pwd\dist\web"
 code --extensionDevelopmentPath="$pwd\vscode"
 ```
 
-To install it instead, pack it into one file. VS Code reads this file as an extension. Both commands stop if a packed file still contains this computer's folder names:
+To install the extension from a VSIX package, build the target for your system. The editors are WebAssembly, so the platform packages share the same editor files. Both commands stop if a packed file still contains this computer's folder names:
 
 ```powershell
 npm run build:release     # makes dist\rusty-office-win-x64.zip, the Windows app
-npm run package:vsix      # makes dist\rusty-office-win32-x64.vsix
+npm run package:vsix      # makes macOS and Linux VSIX files (x64 and ARM64)
+npm run package:vsix -- win32-x64 # makes the Windows x64 VSIX
 code --install-extension dist\rusty-office-win32-x64.vsix
 ```
 
